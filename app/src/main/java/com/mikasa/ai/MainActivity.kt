@@ -91,7 +91,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
    override fun onItemSelected(p:AdapterView<*>?,v:View?,pos:Int,id:Long) { provider=if(pos==1) "gemini" else "openai" }
   }
   top.addView(choose,LinearLayout.LayoutParams(0,-2,1f))
-  top.addView(btn("Sign out") { prefs.edit().clear().apply(); token=null; history.clear(); authScreen() })
+  top.addView(btn("Sign out") { prefs.edit().clear().apply(); token=null; while(history.length()>0) history.remove(history.length()-1); authScreen() })
   root.addView(top)
   chat=TextView(this).apply { text="Mikasa: হ্যালো! আমি Mikasa AI। কীভাবে সাহায্য করতে পারি?\n"; setTextColor(fg); textSize=15f; setPadding(12,12,12,12) }
   val scroll=ScrollView(this).apply { setBackgroundColor(card); addView(chat) }
